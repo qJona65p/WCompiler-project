@@ -1,0 +1,66 @@
+FLOAT num
+INT arrayy EQUAL []
+
+#arrayy EQUAL ["str", 52, num]
+
+STRING str EQUAL "juas"
+
+num EQUAL 5
+
+STRING fun(STRING str):{
+	return str
+}
+
+STRING str2 EQUAL "Hello \"World\""
+
+STRING array EQUAL [str, fun(str2), "jajaj"]
+
+dict dic EQUAL {[52, "data"], ["key3",fun(str2)], [str, "a"]}
+
+struct structura EQUAL [
+	INT m1,
+	FLOAT m2,
+	STRING s,
+	INT m
+]
+
+BOOLEAN bool EQUAL TRUE   
+bool EQUAL TRUE
+
+INT five():{
+	return 5
+}
+
+void funcion(INT b, STRING str):{
+	BOOLEAN c EQUAL TRUE
+	if bool AND TRUE then:{
+		INT a EQUAL 2
+		c EQUAL a ADD b
+		if c then:{
+			BOOLEAN y EQUAL TRUE
+		}
+		if FALSE then:{
+			INT x EQUAL 6 ADD 8
+		}
+		if a GREATER_THAN_OR_EQUAL_TO 5 then:{
+			FLOAT v EQUAL 5.3
+		}
+	}
+	else then :{
+		STRING str3
+	}
+}
+# note
+
+while TRUE then : {
+	num PLUS_EQUAL 2
+	if num GREATER_THAN 10 then:{
+		num EQUAL num
+		break
+	}
+}
+
+INT res EQUAL five()
+funcion(5, str)
+res MUL_EQUAL 2
+

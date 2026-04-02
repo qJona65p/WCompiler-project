@@ -1,0 +1,208 @@
+{
+    "global": {
+        "symbols": {
+            "int1": {
+                "type": "INT",
+                "category": "variable",
+                "declared_at": {
+                    "line": 2,
+                    "column": 0
+                },
+                "uses": 6,
+                "initialized": true,
+                "extras": null
+            },
+            "float1": {
+                "type": "FLOAT",
+                "category": "variable",
+                "declared_at": {
+                    "line": 3,
+                    "column": 0
+                },
+                "uses": 1,
+                "initialized": true,
+                "extras": null
+            },
+            "str1": {
+                "type": "STRING",
+                "category": "variable",
+                "declared_at": {
+                    "line": 4,
+                    "column": 0
+                },
+                "uses": 2,
+                "initialized": true,
+                "extras": null
+            },
+            "bool1": {
+                "type": "BOOLEAN",
+                "category": "variable",
+                "declared_at": {
+                    "line": 5,
+                    "column": 0
+                },
+                "uses": 2,
+                "initialized": true,
+                "extras": null
+            },
+            "int2": {
+                "type": "INT",
+                "category": "variable",
+                "declared_at": {
+                    "line": 9,
+                    "column": 0
+                },
+                "uses": 4,
+                "initialized": true,
+                "extras": null
+            },
+            "float2": {
+                "type": "FLOAT",
+                "category": "variable",
+                "declared_at": {
+                    "line": 10,
+                    "column": 0
+                },
+                "uses": 2,
+                "initialized": true,
+                "extras": null
+            },
+            "str2": {
+                "type": "STRING",
+                "category": "variable",
+                "declared_at": {
+                    "line": 12,
+                    "column": 0
+                },
+                "uses": 6,
+                "initialized": true,
+                "extras": null
+            },
+            "bool2": {
+                "type": "BOOLEAN",
+                "category": "variable",
+                "declared_at": {
+                    "line": 13,
+                    "column": 0
+                },
+                "uses": 2,
+                "initialized": true,
+                "extras": null
+            },
+            "int3": {
+                "type": "INT",
+                "category": "variable",
+                "declared_at": {
+                    "line": 16,
+                    "column": 0
+                },
+                "uses": 3,
+                "initialized": true,
+                "extras": null
+            },
+            "float3": {
+                "type": "FLOAT",
+                "category": "variable",
+                "declared_at": {
+                    "line": 17,
+                    "column": 0
+                },
+                "uses": 1,
+                "initialized": true,
+                "extras": null
+            },
+            "str3": {
+                "type": "STRING",
+                "category": "variable",
+                "declared_at": {
+                    "line": 18,
+                    "column": 0
+                },
+                "uses": 1,
+                "initialized": true,
+                "extras": null
+            }
+        },
+        "child_scopes": [
+            "scope_1",
+            "scope_3",
+            "scope_5",
+            "scope_7",
+            "scope_9",
+            "scope_11"
+        ],
+        "parent": null
+    },
+    "scope_1": {
+        "symbols": {},
+        "child_scopes": [
+            "scope_2"
+        ],
+        "parent": "global"
+    },
+    "scope_2": {
+        "symbols": {},
+        "child_scopes": [],
+        "parent": "scope_1"
+    },
+    "scope_3": {
+        "symbols": {},
+        "child_scopes": [
+            "scope_4"
+        ],
+        "parent": "global"
+    },
+    "scope_4": {
+        "symbols": {},
+        "child_scopes": [],
+        "parent": "scope_3"
+    },
+    "scope_5": {
+        "symbols": {},
+        "child_scopes": [
+            "scope_6"
+        ],
+        "parent": "global"
+    },
+    "scope_6": {
+        "symbols": {},
+        "child_scopes": [],
+        "parent": "scope_5"
+    },
+    "scope_7": {
+        "symbols": {},
+        "child_scopes": [
+            "scope_8"
+        ],
+        "parent": "global"
+    },
+    "scope_8": {
+        "symbols": {},
+        "child_scopes": [],
+        "parent": "scope_7"
+    },
+    "scope_9": {
+        "symbols": {},
+        "child_scopes": [
+            "scope_10"
+        ],
+        "parent": "global"
+    },
+    "scope_10": {
+        "symbols": {},
+        "child_scopes": [],
+        "parent": "scope_9"
+    },
+    "scope_11": {
+        "symbols": {},
+        "child_scopes": [
+            "scope_12"
+        ],
+        "parent": "global"
+    },
+    "scope_12": {
+        "symbols": {},
+        "child_scopes": [],
+        "parent": "scope_11"
+    }
+}

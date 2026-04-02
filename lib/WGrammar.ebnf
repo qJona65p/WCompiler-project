@@ -1,0 +1,136 @@
+// Terminales
+QUOTED_STRING: /"(\\(["\\])|[^"\\\r\n])*"/
+NOTE : /#[^\r\n]+\n/
+
+// Keywords de tipo
+INT_TYPE : "INT"
+FLOAT_TYPE : "FLOAT"
+STRING_TYPE : "STRING"
+BOOLEAN_TYPE : "BOOLEAN"
+VOID_TYPE : "void"
+
+CHAR_TYPE : "CHAR"
+CLASS_TYPE : "CLASS"
+STRUCTURE_TYPE : "STRUCTURE"
+CONST_TYPE : "CONST"
+
+// Operadores
+
+%import common.CNAME
+%import common.SIGNED_NUMBER
+%import common.WS
+
+%ignore WS
+%ignore NOTE
+
+// Reglas
+start: statement+
+statement : simple_statement 
+    | compl_statement
+simple_statement : declaration
+    | expression
+    | assignment
+    | in_stmt
+    | out_stmt
+    | conditional_stmt
+    | loop_stmt
+    | control_stmt
+    | error_stmt
+    | call_function
+compl_statement : import_stmt | function_stmt
+loop_stmt : for_stmt | while_stmt | dowhile_stmt
+conditional_stmt : if_stmt | ternary_stmt | switch_stmt
+error_stmt : trycatch_stmt | raise_stmt
+control_stmt : "break" | return_stmt
+
+boolean_operators : "GREATER_THAN_OR_EQUAL_TO"
+    | "LESS_THAN_OR_EQUAL_TO"
+    | "NOT_EQUAL_TO"
+    | "GREATER_THAN"
+    | "LESS_THAN"
+    | "EQUAL_TO"
+    | "AND"
+    | "OR"
+    | "NOT"
+assignment_operators: "POWER_EQUAL" 
+    | "MINUS_EQUAL" 
+    | "PLUS_EQUAL" 
+    | "MUL_EQUAL" 
+    | "DIV_EQUAL" 
+    | "EQUAL"
+arithmetic_operators : "ADD" 
+    | "SUB" 
+    | "MUL" 
+    | "DIV" 
+    | "IDIV" 
+    | "MOD" 
+    | "POWER"
+
+data_type : INT_TYPE
+    | FLOAT_TYPE
+    | CONST_TYPE
+    | CHAR_TYPE
+    | STRING_TYPE
+    | BOOLEAN_TYPE
+    | CLASS_TYPE
+    | STRUCTURE_TYPE
+    | VOID_TYPE
+float : num "." num
+int : num 
+num : SIGNED_NUMBER
+boolean : "TRUE" | "FALSE"
+str : QUOTED_STRING
+name : CNAME
+data : float | int | boolean | str | name | call_function | brackets_access | structure_access
+block : "{" simple_statement+ "}"
+
+operation : data (arithmetic_operators | boolean_operators) data
+expression : name assignment_operators operation
+boolean_expression : data boolean_operators data | name | boolean
+assignment : name assignment_operators data
+declaration : data_type ( name | assignment | expression )
+    | array_def 
+    | array_assig
+    | dictionary_def 
+    | structure_def 
+    | structure_assig
+    | class_def 
+    | object_def
+array_def : data_type name "EQUAL" "[" ( data ("," data)* )? "]"
+array_assig : name "EQUAL" "[" (data ("," data)* )? "]"
+dictionary_def : "dict" name "EQUAL" "{" ( dictionary_element ( "," dictionary_element )* )? "}"
+dictionary_element : "[" data "," data "]"
+brackets_access : name "[" data "]"
+structure_def : "struct" name "EQUAL" "[" declaration ( "," declaration )* "]"
+structure_assig : name "EQUAL" "(" (data ("," data)* )? ")"
+structure_access : name "." name
+
+if_stmt : "if" boolean_expression "then" ":" block  ( elseif_stmt )* ( else_stmt )?
+elseif_stmt : "elseif" boolean_expression "then" ":" block
+else_stmt : "else" "then" ":" block
+ternary_stmt : name "EQUAL" "if" boolean_expression "then" data "else" data
+switch_stmt : "switch" name "is" ":" "{" ( case )+ ( "default" ":" block )? "}"
+case : "case" ( int ) ":" block
+
+for_stmt : "for" data "until" boolean_expression "in" int "then" ":" block
+while_stmt : "while" boolean_expression "then" ":" block
+dowhile_stmt : "do" ":" block  "while" boolean_expression
+
+function_stmt : ( data_type ) name "(" parameters ")" ":" block
+call_function : name "(" arguments ")"
+parameters : (parameter ( "," parameter)*)?
+parameter : data_type name
+arguments : ( data ( "," data )* )?
+return_stmt : "return" data
+
+level_access : "public" | "private" | "protected"
+class_def : "class" name ( "friend of" name )? ( "extends" name )? ":" "{"  level_access ":"  attr  level_access ":"  methods  "}" 
+attr : declaration+
+methods : function_stmt+
+object_def : name name ( "EQUAL" methods )?
+
+trycatch_stmt : "try" ":" block  "catch" ( "exception" "as" name )? ":" block ( "else" ":" block )?
+raise_stmt : "raise" name "(" str ")"
+import_stmt : "import" name ( "from" name )? ( "as" name )?
+in_stmt : "in" ":" data
+out_stmt: "out" ":" data

@@ -1,0 +1,54 @@
+# DECLARACION DE VARIABLES
+INT int1 ds
+FLOAT float1
+STRING str1
+BOOLEAN bool1
+
+# DECLARACION CON ASIGNACION
+#INT int1 EQUAL 5 # RedeclarationError
+INT int2 EQUAL 5
+FLOAT float2 EQUAL 5.5
+#STRING str2 EQUAL 56 # TypeError
+STRING str2 EQUAL "56"
+BOOLEAN bool2 EQUAL TRUE
+
+# DECLARACION CON EXPRESION
+INT int3 EQUAL int1 MUL 5
+FLOAT float3 EQUAL 5.25 ADD float2
+STRING str3 EQUAL "56" ADD str2
+
+# ASIGNACIONES
+int1 PLUS_EQUAL 2
+int2 MUL_EQUAL 5
+#int1 MINUS_EQUAL 56.2 # TypeError
+str1 PLUS_EQUAL "54"
+str2 EQUAL "!"
+bool1 EQUAL bool2
+
+# Estructuras de control
+if bool1 AND bool2 then :{
+	str1 PLUS_EQUAL str2
+}
+elseif bool1 then :{
+	float1 EQUAL 1.3
+}
+elseif bool2 then :{
+	float3 EQUAL 2
+}
+
+int1 EQUAL if int2 GREATER_THAN int3 then int2 else int3
+
+switch int1 is:{
+	case 0:{
+		str3 MUL_EQUAL 5
+		str2 EQUAL "KEKW2x"
+	}
+	case 1:{
+		str2 EQUAL "doge"
+	}
+	default:{
+		str2 EQUAL "cacofachero" ADD str33
+	}
+}
+
+
